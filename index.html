@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Langit Kota · Parkour Jakarta</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.mjs"></script>
+</head>
+<body>
+<div class="sun"></div>
+<canvas id="sky"></canvas>
+<canvas id="scene" aria-label="Lintasan parkour Kota Tua"></canvas>
+<div id="finish">FINIS</div>
+<section id="hud" hidden>
+  <div class="score"><strong id="score">0</strong> <span id="gems"></span></div>
+  <progress max="864" value="0"></progress>
+  <button id="pause" aria-label="Jeda">Ⅱ</button>
+  <output id="hint"></output>
+  <nav>
+    <button data-action="left" aria-label="Kiri">←</button>
+    <button data-action="right" aria-label="Kanan">→</button>
+    <button data-action="slide">Slide</button>
+    <button data-action="jump">Lompat</button>
+  </nav>
+</section>
+<main>
+  <div id="panel">
+    <small>KOTA TUA &nbsp; / &nbsp; JAKARTA</small>
+    <h1>Langit<br><em>Kota</em></h1>
+    <p id="goal">Kejar senja sampai menara jam. Ambil 48 berlian di sepanjang atap.</p>
+    <button id="play" disabled>Memuat…</button>
+    <p id="best"></p>
+  </div>
+  <footer>
+    <p id="keys">A D / ← → pindah &nbsp; · &nbsp; Spasi / W lompat &nbsp; · &nbsp; S slide &nbsp; · &nbsp; P jeda</p>
+    <p>Wall-run &nbsp;·&nbsp; Pindah ke sisi dinding biru lalu lompat di tepi.</p>
+  </footer>
+  <aside>
+    <button id="sound">Suara aktif</button>
+    <select aria-label="Kualitas" id="quality">
+      <option value="auto">Otomatis</option><option value="0">Tinggi</option>
+      <option value="2">Sedang</option><option value="4">Hemat</option>
+    </select>
+  </aside>
+</main>
+</body>
+</html>
