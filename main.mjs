@@ -11,24 +11,29 @@ if(touch) {
   $('#keys').textContent='Geser kiri / kanan, ke atas untuk lompat, ke bawah untuk slide. Atau ketuk tombol.'
 }
 
-// Distant skyline and streaks of sunset haze are painted only on resize.
+// Static HDR sky crop with distant city layers. Composite once, not on every frame.
+const sunset=new Image()
+sunset.src=new URL('./assets/sunset.webp',import.meta.url).href
 function skyline() {
   const canvas=$('#sky')
   const ctx=canvas.getContext('2d')
   const w=canvas.width=innerWidth,h=canvas.height=innerHeight
+  const panorama=Math.max(w,h*1.06)
+  ctx.drawImage(sunset,(w-panorama)*.5,0,panorama,h*.365)
+  const haze=ctx.createLinearGradient(0,0,0,h*.42)
+  haze.addColorStop(0,'#34245580')
+  haze.addColorStop(.6,'#fc743817')
+  haze.addColorStop(.87,'#ffb26aad')
+  haze.addColorStop(1,'#673945')
+  ctx.fillStyle=haze
+  ctx.fillRect(0,0,w,h)
   let seed=61
   const rnd=()=> (seed=seed*16807%2147483647)/2147483647
-  for(let i=0;i<60;i++) {
-    ctx.fillStyle='rgba(255,222,175,'+rnd()*.18+')'
-    ctx.beginPath()
-    ctx.ellipse(w*rnd(),h*(.07+rnd()*.26),w*rnd()*.17,h*rnd()*.005,-.035,0,Math.PI*2)
-    ctx.fill()
-  }
   for(let layer=0;layer<3;layer++) {
     for(let x=-10;x<w;) {
       const width=8+rnd()*32
-      const top=h*(.38+layer*.055-rnd()*.108)
-      ctx.fillStyle=['#da827d','#a15975','#54395c'][layer]
+      const top=h*(.371+layer*.025-rnd()*.044)
+      ctx.fillStyle=['#b26f59','#865052','#533648'][layer]
       ctx.fillRect(x,top,width,h)
       ctx.fillRect(x+width*.3,top-6,width*.5,7)
       if(rnd()<.3) ctx.fillRect(x+width*.5,top-20,1,22)
@@ -38,10 +43,11 @@ function skyline() {
     }
   }
 }
+await sunset.decode()
 skyline()
 addEventListener('resize',skyline)
 let view
-try {view=renderer($('#scene'))}
+try {view=await renderer($('#scene'))}
 catch(error) {
   $('#goal').textContent=error.message
   $('#play').hidden=true
